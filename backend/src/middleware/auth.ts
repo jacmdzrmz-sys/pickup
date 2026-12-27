@@ -23,7 +23,7 @@ export const authenticateToken = (
     req.userId = decoded.userId;
     req.user = decoded;
     next();
-  } catch (error) {
+  } catch {
     res.status(403).json({ error: 'Invalid or expired token' });
   }
 };
