@@ -21,20 +21,27 @@ export const updateProfileSchema = z.object({
 });
 
 // Game schemas
-export const createGameSchema = z.object({
+const gameFieldsSchema = z.object({
   courtId: z.string().uuid(),
   sportType: z.enum(['basketball', 'pickleball']),
   title: z.string().optional(),
   description: z.string().optional(),
   scheduledTime: z.string().datetime(),
-  expectedDurationMinutes: z.number().int().positive().default(60),
-  maxPlayers: z.number().int().positive().default(10),
+  expectedDurationMinutes: z.number().int().positive(),
+  maxPlayers: z.number().int().positive(),
   minSkillLevel: z.enum(['beginner', 'intermediate', 'advanced', 'pro']).optional(),
   maxSkillLevel: z.enum(['beginner', 'intermediate', 'advanced', 'pro']).optional(),
   notes: z.string().optional(),
 });
 
-export const updateGameSchema = createGameSchema.partial();
+export const createGameSchema = gameFieldsSchema.extend({
+  expectedDurationMinutes: gameFieldsSchema.shape.expectedDurationMinutes.default(60),
+  maxPlayers: gameFieldsSchema.shape.maxPlayers.default(10),
+});
+
+// Built from the fields without defaults: Zod 4 fills defaults in even on
+// partial schemas, which would reset fields the caller did not send.
+export const updateGameSchema = gameFieldsSchema.partial();
 
 // Court schemas
 export const createCourtSchema = z.object({
