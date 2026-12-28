@@ -5,9 +5,10 @@ import type { GameView } from '@/lib/db-types';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   if (!/^[0-9a-f-]{36}$/i.test(params.id)) return new Response('Not found', { status: 404 });
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data } = await supabase.from('community_games_view').select('*').eq('id', params.id).maybeSingle();
   const game = data as GameView | null;
   if (!game || game.status !== 'scheduled') return new Response('This game is no longer scheduled.', { status: 404 });

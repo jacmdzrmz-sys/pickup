@@ -56,7 +56,7 @@ function StatusBanner({ loc, closures }: { loc: Location; closures: LocationClos
 }
 
 export default async function CourtsPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const today = evanstonToday();
   const [{ data: locs, error }, { data: closureData }, links] = await Promise.all([
     supabase.from('locations').select('*').order('sort_order'),

@@ -14,7 +14,7 @@ export default async function ChampionCard({ variant = 'card' }: { variant?: 'ca
   let champ: Champion | null = null;
   let current = false;
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data } = await supabase.rpc('champion_of_month', {});
     champ = ((data ?? []) as Champion[])[0] ?? null;
     if (!champ) {

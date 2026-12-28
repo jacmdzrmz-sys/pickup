@@ -1,6 +1,6 @@
 import type { createClient } from '@/utils/supabase/server';
 
-type SupabaseClient = ReturnType<typeof createClient>;
+type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
 import { TERMS_VERSION, safeNext } from '@/lib/session';
 
 /**

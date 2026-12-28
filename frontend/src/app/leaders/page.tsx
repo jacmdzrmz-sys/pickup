@@ -17,7 +17,8 @@ const TABS = [
   { value: 'advanced', label: 'Advanced' },
 ];
 
-export default async function LeadersPage({ searchParams }: { searchParams: { level?: string } }) {
+export default async function LeadersPage(props: { searchParams: Promise<{ level?: string }> }) {
+  const searchParams = await props.searchParams;
   const level = TABS.some((t) => t.value === searchParams.level) ? searchParams.level ?? '' : '';
   const { supabase, user } = await getSessionUser();
   const [{ data: top }, { data: active }, state] = await Promise.all([

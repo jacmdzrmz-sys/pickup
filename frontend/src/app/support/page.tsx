@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Support Evanston Dinks' };
 
 export default async function SupportPage() {
-  const url = donateUrl(await getOfficialLinks(createClient()));
+  const url = donateUrl(await getOfficialLinks(await createClient()));
   return (
     <main className="mx-auto max-w-xl px-4 py-10 text-center">
       <p className="text-5xl" aria-hidden>💛🏓</p>

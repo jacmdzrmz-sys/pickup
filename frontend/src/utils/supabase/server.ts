@@ -1,8 +1,8 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 
-export const createClient = () => {
-  const cookieStore = cookies();
+export const createClient = async () => {
+  const cookieStore = await cookies();
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
@@ -19,7 +19,7 @@ export const createClient = () => {
             cookieStore.set(name, value, options)
           );
         } catch {
-          // Server Components cannot write cookies; middleware refreshes sessions.
+          // Server Components cannot write cookies; the proxy refreshes sessions.
         }
       },
     },
