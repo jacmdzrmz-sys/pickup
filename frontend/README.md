@@ -5,7 +5,7 @@ Next.js web application for Evanston Pickup Games.
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 20.9+
 - Backend API available at the URL configured in `NEXT_PUBLIC_API_URL`
 
 ### Installation
@@ -68,7 +68,7 @@ src/
 
 ## Key Features
 
-- **Next.js 14** with App Router
+- **Next.js 16** with App Router
 - **Tailwind CSS** for styling
 - **Zustand** for state management
 - **Axios** for API requests

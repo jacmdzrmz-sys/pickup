@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 
 async function getNavState() {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
@@ -43,7 +43,7 @@ async function getNavState() {
 }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const [nav, links] = await Promise.all([getNavState(), getOfficialLinks(createClient()).catch(() => undefined)]);
+  const [nav, links] = await Promise.all([getNavState(), getOfficialLinks(await createClient()).catch(() => undefined)]);
   const donate = donateUrl(links);
   return (
     <html lang="en">

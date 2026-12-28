@@ -4,11 +4,8 @@ import LoginForm from './login-form';
 
 export const metadata = { title: 'Sign in · Evanston Dinks' };
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: { next?: string; error?: string };
-}) {
+export default async function LoginPage(props: { searchParams: Promise<{ next?: string; error?: string }> }) {
+  const searchParams = await props.searchParams;
   const next = safeNext(searchParams.next, '/games');
   const { user } = await getSessionUser();
   if (user) redirect(next);

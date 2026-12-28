@@ -7,7 +7,8 @@ import CreateGameForm from './create-form';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Create a Game · Evanston Dinks' };
 
-export default async function NewGamePage({ searchParams }: { searchParams: { location?: string } }) {
+export default async function NewGamePage(props: { searchParams: Promise<{ location?: string }> }) {
+  const searchParams = await props.searchParams;
   const { supabase } = await requireUser('/games/new');
   const today = evanstonToday();
 

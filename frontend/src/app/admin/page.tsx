@@ -18,7 +18,8 @@ const field = 'mt-1 block min-h-[40px] w-full rounded-lg border border-gray-300 
 const btn = 'min-h-[40px] rounded-lg bg-gray-900 px-3 text-sm font-semibold text-white';
 const btnLight = 'min-h-[40px] rounded-lg border border-gray-300 px-3 text-sm font-semibold';
 
-export default async function AdminPage({ searchParams }: { searchParams: { tab?: string; msg?: string } }) {
+export default async function AdminPage(props: { searchParams: Promise<{ tab?: string; msg?: string }> }) {
+  const searchParams = await props.searchParams;
   const { supabase, user } = await getSessionUser();
   if (!user) redirect('/auth/login?next=/admin');
   const { data: isAdmin } = await supabase.rpc('is_admin');

@@ -9,7 +9,8 @@ import BlockButton from './block-button';
 
 export const dynamic = 'force-dynamic';
 
-export default async function PlayerPage({ params }: { params: { id: string } }) {
+export default async function PlayerPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   if (!/^[0-9a-f-]{36}$/i.test(params.id)) notFound();
   const { supabase, user } = await getSessionUser();
 

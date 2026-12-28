@@ -36,7 +36,8 @@ function buildHref(params: Search, patch: Partial<Search>) {
   return qs ? `/games?${qs}` : '/games';
 }
 
-export default async function BrowseGamesPage({ searchParams }: { searchParams: Search }) {
+export default async function BrowseGamesPage(props: { searchParams: Promise<Search> }) {
+  const searchParams = await props.searchParams;
   const { supabase, user } = await getSessionUser();
   const today = evanstonToday();
   const when = WHEN_TABS.some((t) => t.value === searchParams.when) ? searchParams.when! : 'upcoming';

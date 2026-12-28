@@ -5,9 +5,10 @@ import type { RrEvent } from '@/lib/db-types';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   if (!/^[0-9a-f-]{36}$/i.test(params.id)) return new Response('Not found', { status: 404 });
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data } = await supabase.from('rr_events').select('*').eq('id', params.id).maybeSingle();
   const e = data as RrEvent | null;
   if (!e || e.status === 'cancelled') return new Response('This event is no longer scheduled.', { status: 404 });

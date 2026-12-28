@@ -4,7 +4,7 @@ import { createClient } from '@/utils/supabase/server';
 export const TERMS_VERSION = '2026-11-17';
 
 export async function getSessionUser() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

@@ -6,7 +6,8 @@ import { acceptTerms } from './actions';
 
 export const metadata = { title: 'Welcome · Evanston Dinks' };
 
-export default async function WelcomePage({ searchParams }: { searchParams: { next?: string; error?: string } }) {
+export default async function WelcomePage(props: { searchParams: Promise<{ next?: string; error?: string }> }) {
+  const searchParams = await props.searchParams;
   const next = safeNext(searchParams.next, '/games');
   const { supabase, user } = await getSessionUser();
   if (!user) redirect(`/auth/login?next=${encodeURIComponent(next)}`);

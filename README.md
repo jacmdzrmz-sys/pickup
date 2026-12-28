@@ -25,7 +25,7 @@ pickup/
 ## Quick Start
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 20.9+
 - PostgreSQL 14+
 - Docker & Docker Compose (optional)
 

@@ -18,7 +18,9 @@ export const dynamic = 'force-dynamic';
 type PlayerRow = { user_id: string; joined_at: string; profiles: { display_name: string; avatar_url: string | null } | null };
 type ProfileLite = { id: string; display_name: string; avatar_url: string | null };
 
-export default async function GamePage({ params, searchParams }: { params: { id: string }; searchParams: { created?: string } }) {
+export default async function GamePage(props: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string }> }) {
+  const params = await props.params;
+  const searchParams = await props.searchParams;
   if (!/^[0-9a-f-]{36}$/i.test(params.id)) notFound();
   const { supabase, user } = await getSessionUser();
 

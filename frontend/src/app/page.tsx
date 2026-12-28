@@ -11,7 +11,7 @@ export default async function Home() {
   let signedIn = false;
   let donate: string | null = null;
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     const [{ data }, { data: auth }] = await Promise.all([
       supabase
         .from('community_games_view')
